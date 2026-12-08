@@ -1,0 +1,28 @@
+# Build outputs
+build/
+*.apk
+*.aab
+
+# Keystore — TIDAK PERNAH di-commit. Release keystore hanya di GitHub Secrets.
+*.keystore
+*.jks
+
+# Local config
+local.properties
+
+# Gradle / IDE
+.gradle/
+.idea/
+*.iml
+
+# Manual build verification (lokal saja)
+build-manual/work/
+build-manual/debug.keystore
+build-manual/libs/
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# apksigner sidecar
+*.idsig
