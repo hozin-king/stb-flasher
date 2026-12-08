@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnTabAmlogic"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Amlogic S905X" />
+
+            <Button
+                android:id="@+id/btnTabHuawei"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Huawei E5577" />
+        </LinearLayout>
+
+        <!-- ================= Panel Amlogic ================= -->
+        <LinearLayout
+            android:id="@+id/panelAmlogic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/status_title"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvRootStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Root HP: ..." />
+
+            <TextView
+                android:id="@+id/tvUsbStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="STB burn mode: ..." />
+
+            <TextView
+                android:id="@+id/tvLockStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bootloader: ..." />
+
+            <TextView
+                android:id="@+id/tvRomStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ROM: ..." />
+
+            <Button
+                android:id="@+id/btnRefresh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/refresh_btn" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/rom_title"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnPickRom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/pick_rom" />
+
+            <TextView
+                android:id="@+id/tvRomInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/no_rom" />
+
+            <Button
+                android:id="@+id/btnWriteRawSd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tulis image ke microSD"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/ubl_title"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnCheckLock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/check_lock" />
+
+            <Button
+                android:id="@+id/btnUnlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/unlock_btn" />
+
+            <Button
+                android:id="@+id/btnPickBootloader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/pick_bootloader" />
+
+            <Button
+                android:id="@+id/btnPickUbootSd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/pick_uboot_sd" />
+
+            <Button
+                android:id="@+id/btnWriteSd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tulis u-boot-sd.bin ke microSD" />
+
+            <Button
+                android:id="@+id/btnPickPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/pick_password"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvUblFiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/tvUblNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Flash ROM baru jalan setelah bootloader tidak terkunci." />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/flash_title"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnFlash"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/flash_btn" />
+
+            <Button
+                android:id="@+id/btnStop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/stop_btn" />
+
+            <Button
+                android:id="@+id/btnGuide"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/guide_btn" />
+        </LinearLayout>
+
+        <!-- ================= Panel Huawei ================= -->
+        <LinearLayout
+            android:id="@+id/panelHuawei"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Huawei E5577 (MiFi)"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHuaweiStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="E5577: belum terdeteksi" />
+
+            <TextView
+                android:id="@+id/tvHuaweiInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="IMEI/model/firmware: -"
+                android:textIsSelectable="true" />
+
+            <Button
+                android:id="@+id/btnHuaweiDetect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Deteksi E5577" />
+
+            <Button
+                android:id="@+id/btnHuaweiReadInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Baca Info (AT)" />
+
+            <Button
+                android:id="@+id/btnHuaweiReadHash"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Baca NV Hash (AT^NVRDEX)" />
+
+            <TextView
+                android:id="@+id/tvHuaweiHash"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Hash: -"
+                android:textIsSelectable="true" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Flash code (dari IMEI)"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etImei"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="IMEI 15 digit"
+                android:inputType="number"
+                android:maxLength="15" />
+
+            <Button
+                android:id="@+id/btnHuaweiFlashCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Hitung Flash Code" />
+
+            <TextView
+                android:id="@+id/tvHuaweiFlashCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Flash code: -"
+                android:textIsSelectable="true" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Kode unlock (NCK)"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etUnlockCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Kode unlock dari layanan (8 digit)"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/btnHuaweiEnterCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Masukkan Kode Unlock" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Flash firmware"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnHuaweiFlashFw"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Pilih Firmware &amp; Flash" />
+
+            <TextView
+                android:id="@+id/tvHuaweiFwInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Firmware: -"
+                android:textIsSelectable="true" />
+
+            <Button
+                android:id="@+id/btnHuaweiGuide"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Panduan Unlock &amp; Flash E5577" />
+        </LinearLayout>
+
+        <!-- ================= Log bersama ================= -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:max="100"
+            android:progress="0" />
+
+        <TextView
+            android:id="@+id/tvProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/log_title"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLog"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:background="#EEEEEE"
+            android:padding="8dp"
+            android:scrollbars="vertical"
+            android:text=""
+            android:textIsSelectable="true"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+
+        <Button
+            android:id="@+id/btnClearLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/clear_log" />
+
+    </LinearLayout>
+</ScrollView>
