@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.StbFlasher" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">#12233A</item>
+        <item name="colorPrimaryDark">#0B1826</item>
+        <item name="colorAccent">#25D366</item>
+    </style>
+</resources>
