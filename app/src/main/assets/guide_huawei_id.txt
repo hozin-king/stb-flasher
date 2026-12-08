@@ -1,0 +1,82 @@
+PANDUAN HUAWEI E5577 (MiFi) — UNLOCK & FLASH FIRMWARE
+========================================================
+
+1. KENAPA E5577 TIDAK BISA LANGSUNG KODE KALKULATOR
+-------------------------------------------------
+E5577 memakai Authorization version 4 (V4). Kode unlock V1/V2/V3
+dari IMEI TIDAK berlaku untuk V4. Untuk dapat kode unlock (NCK),
+harus baca dulu NV hash dari perangkat, lalu hash itu dikonversi
+menjadi kode unlock lewat layanan (DC-Unlocker / situs unlock,
+berbayar sekitar $6 atau credits). Tidak ada kalkulasi V4 publik
+yang bisa dihitung langsung di HP — aplikasi ini tidak berpura-pura
+bisa menghitungnya.
+
+2. YANG BISA DILAKUKAN DI APLIKASI INI
+-------------------------------------
+- Deteksi E5577 via USB OTG (mode modem 0x12D1:0x1C05, mode
+  download 0x12D1:0x1442).
+- Baca IMEI, model, versi firmware, status kunci lewat AT command.
+- Hitung FLASH CODE dari IMEI (dipakai updater firmware
+  21.180.99.05.00 — ini BUKAN kode unlock).
+- Baca NV hash (AT^NVRDEX=50503,0,128) setelah firmware
+  21.180.99.05.00 terpasang.
+- Masukkan kode unlock (AT^CARDLOCK).
+- FLASH FIRMWARE dari dalam aplikasi (21.180.99.05.00 lalu
+  21.200.05.00.00) lewat protokol Balong HDLC (port dari
+  forth32/balongflash ke Kotlin): E5577 masuk download mode
+  lewat AT^GODLOAD, lalu firmware .exe/.bin yang kamu sediakan
+  diparse dan ditulis per partisi, dengan progres dan ack per blok.
+- Firmware TIDAK dibundle di aplikasi — kamu yang sediakan file
+  firmware 21.180.99.05.00 dan 21.200.05.00.00.
+
+3. ALUR LENGKAP (FASE I - III)
+------------------------------
+FASE I — Flash firmware 21.180.99.05.00:
+  1. Reset E5577 (tombol reset di belakang, dekat baterai).
+  2. Pastikan baterai di atas 70%.
+  3. Colok E5577 ke HP lewat USB OTG (jangan pakai WiFi).
+  4. Di aplikasi: baca IMEI, hitung flash code.
+  5. Pilih file firmware 21.180.99.05.00, flash dari aplikasi.
+     Updater akan minta flash code — masukkan kode dari aplikasi.
+  6. Setelah firmware ini, E5577 masuk mode FTM/MMI dan tidak
+     sepenuhnya fungsional — itu normal.
+
+FASE II — Baca hash, dapatkan kode unlock:
+  1. Di aplikasi: Baca NV Hash (AT^NVRDEX=50503,0,128).
+     Kamu akan mendapat deretan angka hex (128 byte).
+  2. Salin seluruh hash itu ke layanan unlock (DC-Unlocker dengan
+     credits, atau situs unlock E5577) dan bayar biayanya.
+  3. Layanan akan membalas dengan kode unlock (NCK) untuk IMEI kamu.
+     Simpan kode itu baik-baik.
+
+FASE III — Flash firmware 21.200.05.00.00 dan unlock:
+  1. Di aplikasi: pilih file firmware 21.200.05.00.00, flash.
+     (Kalau diminta password, pakai flash code yang sama seperti
+     Fase I.)
+  2. Setelah selesai, matikan E5577, pasang SIM operator lain,
+     nyalakan lagi.
+  3. Buka web UI di 192.168.8.1 — akan diminta kode unlock.
+     Atau masukkan kode lewat aplikasi (menu Masukkan Kode Unlock).
+  4. Masukkan kode yang benar — E5577 terbuka untuk semua operator.
+
+4. JALUR BERBAYAR (ALTERNATIF)
+------------------------------
+HiSilicon firmware writer + DC-Unlocker server (credits). Jalur ini
+dipakai kalau jalur gratis di atas gagal, atau kalau perangkat sudah
+dalam kondisi tertentu (misal FTM mode macet).
+
+5. PERINGATAN
+------------
+- JANGAN asal tebak kode unlock: E5577 hanya memberi 10 kali
+  percobaan. Kode salah berulang bisa menghabiskan percobaan dan
+  mengunci perangkat (perlu reset counter).
+- Jangan cabut kabel / matikan HP selama flash firmware berjalan —
+  flash terputus bisa brick E5577.
+- Partisi firmware yang terkompresi LZMA tidak bisa di-flash dari
+  aplikasi (tidak ada library LZMA di Android) — aplikasi akan
+  menolak dengan pesan jelas. Pakai firmware lain atau flash lewat PC.
+- Kalau E5577 sudah brick total (tidak terdeteksi sama sekali),
+  jalurnya adalah darurat: balong-usbdload + testpoint di board +
+  file usbloader-5577.bin. Jalur itu TIDAK ada di aplikasi ini
+  (butuh bongkar perangkat dan file loader khusus) — baca panduan
+  balong-usbdload di PC/Linux.
