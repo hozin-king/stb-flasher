@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 0x1b8e = 7054, 0xc003 = 49155, 0xc004 = 49156 -->
+    <usb-device vendor-id="7054" product-id="49155" />
+    <usb-device vendor-id="7054" product-id="49156" />
+</resources>
