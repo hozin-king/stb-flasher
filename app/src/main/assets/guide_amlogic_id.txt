@@ -1,0 +1,89 @@
+PANDUAN STB FLASHER — AMLOGIC S905X / HG680P
+================================================
+
+1. CARA KERJA (KENAPA TANPA PC)
+-------------------------------
+STB Amlogic punya mode khusus bernama burn mode. Di mode ini bootloader
+di STB (BootROM) menunggu perintah lewat USB, dan menerima firmware
+baru lewat kabel USB. Di PC, mode ini dipakai aplikasi Amlogic USB
+Burning Tool. Aplikasi ini menjalankan protokol yang sama (ADNL dan
+OPTIMUS, turunan dari ubt.py/pyamlboot) langsung dari HP Android:
+HP jadi USB host lewat kabel OTG, dan mengirim perintah burn mode ke
+STB — tanpa PC, tanpa Termux, tanpa chroot.
+
+Alurnya:
+  BootROM (IPL) -> kirim SPL/DDR -> BL2 (SPL) -> kirim U-Boot ->
+  TPL (U-Boot jalan) -> tulis tiap partisi + verify SHA-1 ->
+  save_setting -> reboot.
+
+Aplikasi ini TIDAK PERNAH menghapus bootloader (langkah erase
+bootloader selalu dimatikan). Tapi flash yang terputus di tengah jalan
+tetap bisa merusak STB — baca bagian risiko.
+
+2. PERSIAPAN
+------------
+- HP Android sudah root, kabel OTG, kabel USB-A to USB-A (DATA, bukan
+  kabel charge-only).
+- STB HG680P (FiberHome, Amlogic S905X / p212).
+- File ROM sendiri (aplikasi TIDAK menyediakan firmware):
+  Pulpstone v2.8, HG680 Repark 2023, CendrawasihTV, atau Armbian.
+  Format yang diterima: aml_upgrade_package.img (ADNL/OPTIMUS),
+  paket .zip/.tar.gz berisi file partisi, atau image SD mentah.
+
+3. MASUK BURN MODE
+------------------
+- Matikan STB. Colok kabel USB ke port USB 2 STB sambil menekan
+  tombol power, tahan sampai aplikasi menampilkan "terdeteksi".
+- Atau, kalau STB masih bisa ADB: adb reboot fastboot.
+- Kalau tetap tidak terdeteksi: coba port USB lain, ganti kabel
+  (pastikan kabel data), cabut-colok ulang, atau short pin di board
+  (lihat panduan board HG680P).
+
+4. ROM HARUS COCOK DENGAN BOARD + WIFI
+--------------------------------------
+- Board: HG680P / S905X p212. ROM untuk board lain bisa brick.
+- Chip WiFi: ROM harus cocok dengan varian chip WiFi STB kamu
+  (misal AP6330, AP6255, RTL8723, RTL8189, BCM4330, SSV6051).
+  Aplikasi menampilkan penanda WiFi yang terbaca dari image — kalau
+  tidak terdeteksi, cek manual sebelum flash. ROM yang salah varian
+  WiFi biasanya bikin WiFi mati; ROM yang salah board bisa brick.
+
+5. UNLOCK BOOTLOADER (UBL)
+--------------------------
+Di HG680P, UBL BUKAN "fastboot oem unlock" seperti HP. Bootloader
+bawaan terkunci; untuk boot ROM custom, bootloader harus diganti
+dengan yang tidak terkunci. Dua jalur di aplikasi ini:
+  a. Burn mode: tulis bootloader.img langsung ke partisi bootloader.
+     Hanya bisa kalau STB sudah di tahap TPL (U-Boot sudah jalan).
+  b. microSD: tulis u-boot-sd.bin ke microSD (file dari paket ROM,
+     misal CendrawasihTV), masukkan SD ke STB, nyalakan STB dari SD,
+     lalu tulis bootloader.img lewat burn mode.
+Flash ROM baru jalan setelah bootloader tidak terkunci. Kalau unit
+kamu secure-boot / password-locked dan menolak image unsigned,
+aplikasi akan mendeteksi dan bilang terus terang — jangan dipaksakan.
+
+6. LANGKAH FLASH
+----------------
+  1. Pilih ROM, periksa info (format, partisi, penanda WiFi).
+  2. Cek Status Kunci.
+  3. Kalau terkunci: Unlock Bootloader dulu.
+  4. Tekan FLASH ROM, baca peringatan, konfirmasi.
+  5. Jangan cabut kabel, jangan matikan HP/STB, biarkan sampai
+     semua partisi tertulis dan ter-verify, lalu STB reboot sendiri.
+
+7. STB TIDAK TERDETEKSI — APA YANG DILAKUKAN
+--------------------------------------------
+- Pastikan kabel USB-A to USB-A adalah kabel DATA.
+- Coba port USB STB yang lain (biasanya port 2).
+- Beri izin USB saat dialog muncul di HP.
+- Pastikan HP root dan OTG aktif; coba cabut-colok kabel.
+- Pastikan STB benar-benar masuk burn mode (ulangi langkah 3).
+- Kalau ADB masih bisa: dari HP root, jalankan adb reboot fastboot.
+- Terakhir: short pin boot di board atau metode serial TTL.
+
+8. RISIKO
+---------
+Flash yang salah (ROM tidak cocok, kabel tercabut, HP mati di tengah
+jalan) bisa membuat STB tidak bisa boot lagi (brick) secara permanen.
+Selalu pakai ROM yang sudah terbukti untuk HG680P, pastikan HP
+terisi daya, dan jangan menyentuh kabel selama flash berjalan.
