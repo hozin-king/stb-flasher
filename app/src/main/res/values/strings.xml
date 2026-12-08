@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">STB Flasher</string>
+
+    <string name="status_title">Status</string>
+    <string name="status_root">Root HP: </string>
+    <string name="status_usb">STB burn mode: </string>
+    <string name="status_lock">Bootloader: </string>
+    <string name="status_rom">ROM: </string>
+    <string name="ok_yes">YA</string>
+    <string name="ok_no">TIDAK</string>
+    <string name="unknown">tidak diketahui</string>
+    <string name="lock_unlocked">TIDAK TERKUNCI</string>
+    <string name="lock_locked">TERKUNCI (password)</string>
+    <string name="lock_secureboot">SECURE BOOT AKTIF</string>
+    <string name="lock_unknown">BELUM DICEK</string>
+    <string name="usb_found">terdeteksi</string>
+    <string name="usb_not_found">tidak terdeteksi</string>
+
+    <string name="rom_title">ROM</string>
+    <string name="pick_rom">Pilih ROM</string>
+    <string name="no_rom">belum ada ROM dipilih</string>
+    <string name="rom_info_format">Format: %1$s</string>
+    <string name="rom_info_size">Ukuran: %1$s</string>
+    <string name="rom_info_parts">Partisi: %1$d</string>
+    <string name="rom_info_wifi">Penanda WiFi: %1$s</string>
+    <string name="rom_info_platform">Platform: %1$s</string>
+
+    <string name="ubl_title">Unlock Bootloader (UBL)</string>
+    <string name="check_lock">Cek Status Kunci</string>
+    <string name="unlock_btn">Unlock Bootloader</string>
+    <string name="unlock_via_burn">Lewat burn mode (tulis bootloader langsung)</string>
+    <string name="unlock_via_sd">Lewat microSD (u-boot-sd.bin)</string>
+    <string name="pick_bootloader">Pilih bootloader.img</string>
+    <string name="pick_uboot_sd">Pilih u-boot-sd.bin</string>
+    <string name="pick_sd">Pilih microSD</string>
+    <string name="pick_password">Pilih file password</string>
+
+    <string name="flash_title">Flash</string>
+    <string name="flash_btn">FLASH ROM</string>
+    <string name="flash_need_unlock">Flash hanya jalan setelah bootloader tidak terkunci. Cek status kunci dulu.</string>
+    <string name="flash_need_rom">Pilih ROM dulu.</string>
+    <string name="flash_need_usb">STB belum terdeteksi di burn mode. Masukkan STB ke burn mode dulu.</string>
+
+    <string name="warn_title">PERINGATAN: RISIKO BRICK</string>
+    <string name="warn_body">Flash yang salah bisa membuat STB tidak bisa boot lagi (brick) secara permanen. Pastikan:\n\n• ROM cocok dengan board HG680P / S905X p212\n• ROM cocok dengan varian chip WiFi STB kamu\n• HP tetap menyala dan terisi daya, kabel OTG jangan dicabut\n• Jangan cabut STB atau matikan HP selama flash berjalan\n\nAplikasi ini TIDAK PERNAH menghapus bootloader (erase bootloader selalu dimatikan), tapi flash yang terputus di tengah jalan tetap bisa merusak STB.</string>
+    <string name="warn_continue">Saya paham risikonya, lanjut flash</string>
+    <string name="cancel">Batal</string>
+
+    <string name="log_title">Log</string>
+    <string name="guide_btn">Panduan &amp; Cara Kerja</string>
+    <string name="guide_title">Panduan STB Flasher</string>
+    <string name="refresh_btn">Perbarui Status</string>
+    <string name="stop_btn">Berhenti</string>
+    <string name="clear_log">Bersihkan Log</string>
+</resources>
